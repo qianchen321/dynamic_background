@@ -4,6 +4,10 @@
   <name>Dynamic Background</name>
   <vendor>dynamicbackground</vendor>
 
+  <licenses>
+    <license url="https://opensource.org/licenses/MIT">MIT</license>
+  </licenses>
+
   <description><![CDATA[
     Plays a looping animated background behind your editor and tool windows.
     <ul>

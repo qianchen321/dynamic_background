@@ -67,3 +67,7 @@ real speed.
 - Popups, notifications and tooltips are deliberately left opaque and are skipped entirely.
 - Windows and dialogs that are separate OS windows are not covered: behind them is the
   desktop, not the main window.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
