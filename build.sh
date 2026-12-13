@@ -4,7 +4,7 @@ set -euo pipefail
 IDE="${IDE:-C:/Program Files/JetBrains/IntelliJ IDEA 2026.3.1}"
 RELEASE="${RELEASE:-21}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-BUILD="$ROOT/build"
+BUILD="${BUILD:-$ROOT/build}"
 
 JAVAC="${JAVAC:-$IDE/jbr/bin/javac.exe}"
 if [ ! -f "$JAVAC" ]; then
