@@ -1,0 +1,8 @@
+build/
+dist/
+.idea/
+*.iml
+*.log
+
+# local notes, not part of the release
+STATE.md

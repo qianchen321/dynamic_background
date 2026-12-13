@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+  <id>dev.dynamicbackground</id>
+  <name>Dynamic Background</name>
+  <vendor>dynamicbackground</vendor>
+
+  <description><![CDATA[
+    Plays a looping animated background behind your editor and tool windows.
+    <ul>
+      <li>Source: a .gif, or a folder of numbered frames (jpg/png/bmp)</li>
+      <li>Frame folders avoid the 256-color quantization that makes GIFs band</li>
+      <li>Opacity and frame rate are adjustable</li>
+      <li>Only the rectangle that actually changed gets repainted</li>
+      <li>Decoding runs on a prefetch thread and overlaps composition</li>
+    </ul>
+  ]]></description>
+
+  <idea-version since-build="263" until-build="263.*"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="dev.dynamicbackground.DynBgSettings"/>
+    <applicationService serviceImplementation="dev.dynamicbackground.DynBgService"/>
+    <applicationConfigurable id="dev.dynamicbackground.settings"
+                             displayName="Dynamic Background"
+                             instance="dev.dynamicbackground.DynBgConfigurable"/>
+    <postStartupActivity implementation="dev.dynamicbackground.DynBgStartup"/>
+  </extensions>
+
+  <actions>
+    <action id="dev.dynamicbackground.trim"
+            class="dev.dynamicbackground.TrimGifAction"
+            text="Trim GIF…"
+            description="Cut a segment out of a GIF and export it as a frame folder or a new GIF">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
